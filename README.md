@@ -63,7 +63,6 @@ OkiFesは、沖縄県内で開催されるイベント情報を検索・閲覧�
 ```text
 OkiFes/
 ├── app.py
-├── config.py
 ├── models.py
 ├── forms.py
 ├── manage_events.py
