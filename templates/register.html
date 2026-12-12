@@ -1,0 +1,106 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+新規登録 | OkiFes
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <h1 class="mb-4 text-center">
+                        🌺 新規登録
+                    </h1>
+
+                    <form method="POST">
+
+                        <!-- CSRF対策 -->
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="{{ csrf_token() }}"
+                        >
+
+                        <!-- ユーザー名 -->
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                ユーザー名
+                            </label>
+
+                            <input
+                                type="text"
+                                name="username"
+                                class="form-control"
+                                placeholder="ユーザー名を入力"
+                                maxlength="100"
+                                required
+                            >
+
+                        </div>
+
+                        <!-- パスワード -->
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                パスワード
+                            </label>
+
+                            <input
+                                type="password"
+                                name="password"
+                                class="form-control"
+                                placeholder="10文字以上で入力"
+                                minlength="10"
+                                required
+                            >
+
+                            <div class="form-text">
+                                パスワードは10文字以上で設定してください。
+                            </div>
+
+                        </div>
+
+                        <!-- 登録ボタン -->
+                        <div class="d-grid">
+
+                            <button
+                                type="submit"
+                                class="btn btn-success"
+                            >
+                                新規登録
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <hr>
+
+                    <p class="text-center mb-0">
+                        すでにアカウントをお持ちの方は
+                        <a href="{{ url_for('login') }}">
+                            ログイン
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,101 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+イベント一覧 | OkiFes
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h1 class="text-center mb-4">
+        🌺 沖縄イベント一覧
+    </h1>
+
+    <p class="text-center text-muted mb-5">
+        沖縄で開催されるイベントを探してみよう！
+    </p>
+
+    <!-- 検索フォーム -->
+    <form method="GET" class="mb-5">
+
+        <div class="input-group input-group-lg">
+
+            <input
+                type="text"
+                name="q"
+                class="form-control"
+                placeholder="イベント名・地域を入力"
+                value="{{ search_query }}"
+            >
+
+            <button
+                type="submit"
+                class="btn btn-primary">
+                検索
+            </button>
+
+        </div>
+
+    </form>
+
+    <!-- イベント一覧 -->
+    <div class="row">
+
+        {% for event in events %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card h-100 shadow-sm">
+
+                <img
+                    src="{{ url_for('static', filename='images/' + event.image) }}"
+                    class="card-img-top"
+                    alt="{{ event.title }}"
+                    style="height: 220px; object-fit: cover;"
+                >
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        {{ event.title }}
+                    </h5>
+
+                    <p class="card-text">
+                        📍 {{ event.place }}
+                    </p>
+
+                    <p class="card-text">
+                        📅 {{ event.date }}
+                    </p>
+
+                    <a
+                        href="{{ url_for('event_detail', event_id=event.id) }}"
+                        class="btn btn-okifes">
+                        詳細を見る
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="col-12 text-center">
+
+            <p class="text-muted">
+                該当するイベントはありません。
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

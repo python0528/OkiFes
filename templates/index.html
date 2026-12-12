@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}
+ホーム | OkiFes
+{% endblock %}
+
+{% block content %}
+
+<!-- ヒーロー -->
+
+<section class="hero">
+    <div class="hero-overlay">
+
+    <h1>🌺 OkiFes</h1>
+
+    <p>沖縄のイベントをもっと身近に。</p>
+
+    <a href="#" class="btn btn-okifes">
+        イベントを探す
+    </a>
+
+</div>
+
+</section>
+
+<!-- 検索 -->
+
+<section class="search-section py-5">
+
+<div class="container">
+
+    <h2 class="text-center mb-4">
+        🔍 イベントを検索
+    </h2>
+
+    <form
+        action="{{ url_for('index') }}"
+        method="GET"
+        class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="input-group input-group-lg">
+
+                <input
+                    type="text"
+                    name="q"
+                    class="form-control"
+                    placeholder="イベント名・地域を入力"
+                    value="{{ search_query }}">
+
+                <button
+                    class="btn btn-primary"
+                    type="submit">
+
+                    検索
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+</section>
+
+<!-- おすすめイベント -->
+
+<div class="container mt-5">
+
+<h2 class="text-center mb-5">
+    🌺 おすすめイベント
+</h2>
+
+<div class="row">
+
+    {% for event in events %}
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card event-card h-100 shadow-sm">
+
+            <img
+                src="{{ url_for('static', filename='images/' + event.image) }}"
+                class="card-img-top"
+                alt="{{ event.title }}">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    {{ event.title }}
+                </h5>
+
+                <p class="card-text">
+
+                    📍 {{ event.place }}
+
+                    <br>
+
+                    📅 {{ event.date }}
+
+                </p>
+
+                <a
+                    href="{{ url_for('event_detail', event_id=event.id) }}"
+                    class="btn btn-okifes">
+
+                    詳細を見る
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

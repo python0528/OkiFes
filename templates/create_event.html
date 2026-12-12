@@ -1,0 +1,140 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+イベント登録 | OkiFes
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <h1 class="mb-4">
+                        ➕ イベント登録
+                    </h1>
+
+                    <form method="POST">
+
+                        <!-- CSRF対策 -->
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="{{ csrf_token() }}"
+                        >
+
+                        <!-- イベント名 -->
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                イベント名
+                            </label>
+
+                            <input
+                                type="text"
+                                name="title"
+                                class="form-control"
+                                placeholder="イベント名を入力"
+                                maxlength="100"
+                                required
+                            >
+
+                        </div>
+
+                        <!-- 開催場所 -->
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                開催場所
+                            </label>
+
+                            <input
+                                type="text"
+                                name="place"
+                                class="form-control"
+                                placeholder="例：沖縄市"
+                                maxlength="100"
+                                required
+                            >
+
+                        </div>
+
+                        <!-- 開催日 -->
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                開催日
+                            </label>
+
+                            <input
+                                type="text"
+                                name="date"
+                                class="form-control"
+                                placeholder="例：2026年8月22日"
+                                maxlength="50"
+                                required
+                            >
+
+                        </div>
+
+                        <!-- 画像ファイル名 -->
+                        <div class="mb-4">
+
+                            <label class="form-label">
+                                画像ファイル名
+                            </label>
+
+                            <input
+                                type="text"
+                                name="image"
+                                class="form-control"
+                                placeholder="例：eisa.png"
+                                required
+                            >
+
+                            <div class="form-text">
+                                static/images フォルダ内の画像ファイル名を入力してください。
+                                使用できる形式は PNG・JPG・JPEG・WEBP です。
+                            </div>
+
+                        </div>
+
+                        <!-- 登録ボタン -->
+                        <div class="d-flex gap-2">
+
+                            <button
+                                type="submit"
+                                class="btn btn-success"
+                            >
+                                登録する
+                            </button>
+
+                            <a
+                                href="{{ url_for('index') }}"
+                                class="btn btn-secondary"
+                            >
+                                キャンセル
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

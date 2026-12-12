@@ -1,0 +1,98 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+{{ event.title }} | OkiFes
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-sm">
+
+                {% if event.image %}
+                <img
+                    src="{{ url_for('static', filename='images/' + event.image) }}"
+                    class="card-img-top"
+                    alt="{{ event.title }}"
+                    style="max-height: 400px; object-fit: cover;"
+                >
+                {% endif %}
+
+                <div class="card-body p-4">
+
+                    <h1 class="mb-4">
+                        {{ event.title }}
+                    </h1>
+
+                    <p class="mb-3">
+                        <strong>開催場所：</strong>
+                        {{ event.place }}
+                    </p>
+
+                    <p class="mb-4">
+                        <strong>開催日：</strong>
+                        {{ event.date }}
+                    </p>
+
+                    <hr>
+
+                    <div class="d-flex flex-wrap gap-2">
+
+                        <!-- イベント一覧へ戻る -->
+                        <a
+                            href="{{ url_for('event_list') }}"
+                            class="btn btn-secondary"
+                        >
+                            イベント一覧へ戻る
+                        </a>
+
+                        <!-- 管理者のみ編集・削除可能 -->
+                        {% if current_user.is_authenticated and current_user.is_admin %}
+
+                        <a
+                            href="{{ url_for('edit_event', event_id=event.id) }}"
+                            class="btn btn-warning"
+                        >
+                            ✏️ 編集する
+                        </a>
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('delete_event', event_id=event.id) }}"
+                            onsubmit="return confirm('本当にこのイベントを削除しますか？');"
+                        >
+
+                            <!-- CSRF対策 -->
+                            <input
+                                type="hidden"
+                                name="csrf_token"
+                                value="{{ csrf_token() }}"
+                            >
+
+                            <button
+                                type="submit"
+                                class="btn btn-danger"
+                            >
+                                🗑️ 削除する
+                            </button>
+
+                        </form>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
