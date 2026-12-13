@@ -40,7 +40,6 @@ OkiFesは、沖縄県内で開催されるイベント情報を検索・閲覧�
 - イベント詳細表示
 - ユーザー新規登録
 - ログイン・ログアウト
-- お気に入り機能
 
 ### 🔐 管理者向け
 
@@ -63,17 +62,17 @@ OkiFesは、沖縄県内で開催されるイベント情報を検索・閲覧�
 ## 📂 ディレクトリ構成
 
 ```text
-OkiFes/
-├── app.py
-├── models.py
-├── forms.py
-├── manage_events.py
-├── make_admin.py
-├── migrate_admin.py
-├── requirements.txt
-├── README.md
-├── .gitignore
+OkiFes
 ├── static/
+│   ├── images/
+│   │   ├── eisa.png
+│   │   ├── event-list.png
+│   │   ├── fireworks.png
+│   │   ├── hero.png
+│   │   ├── home.png
+│   │   └── night_market.png
+│   └── js/
+│       └── script.js
 ├── templates/
 │   ├── admin.html
 │   ├── base.html
@@ -85,7 +84,17 @@ OkiFes/
 │   ├── login.html
 │   ├── profile.html
 │   └── register.html
-└── uploads/
+├── .gitignore
+├── app.py
+├── config.example.py
+├── forms.py
+├── make_admin.py
+├── manage_events.py
+├── migrate_admin.py
+├── models.py
+├── README.md
+├── requirements.txt
+└── routes.py
 ```
 
 ※ `venv/`、データベースファイル、秘密情報などはGitHubに登録しないようにしています。
