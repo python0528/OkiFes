@@ -62,8 +62,10 @@ OkiFesは、沖縄県内で開催されるイベント情報を検索・閲覧�
 ## 📂 ディレクトリ構成
 
 ```text
-OkiFes
+OkiFes/
 ├── static/
+│   ├── css/
+│   │   └── style.css
 │   ├── images/
 │   │   ├── eisa.png
 │   │   ├── event-list.png
@@ -87,14 +89,12 @@ OkiFes
 ├── .gitignore
 ├── app.py
 ├── config.example.py
-├── forms.py
 ├── make_admin.py
 ├── manage_events.py
 ├── migrate_admin.py
 ├── models.py
 ├── README.md
-├── requirements.txt
-└── routes.py
+└── requirements.txt
 ```
 
 ※ `venv/`、データベースファイル、秘密情報などはGitHubに登録しないようにしています。
