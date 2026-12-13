@@ -34,3 +34,5 @@ instance/
 
 # 秘密情報
 config.py
+
+uploads/
